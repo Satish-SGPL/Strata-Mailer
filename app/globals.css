@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* Reference-inspired palette: deep navy + olive CTA, flat / minimal radius */
+@theme {
+  --color-strata-navy: #133f61;
+  --color-strata-navy-deep: #0f2f4a;
+  --color-strata-navy-muted: #3d5e7c;
+  --color-strata-lime: #8db044;
+  --color-strata-lime-dark: #6f8f38;
+  --color-strata-cta-hover: #9bbc52;
+  --color-strata-cream: #f2f4f0;
+  --color-strata-line: rgba(19, 63, 97, 0.12);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply min-h-screen text-strata-navy-deep antialiased;
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    background-color: var(--color-strata-cream);
+    background-image: linear-gradient(180deg, #f7f8f5 0%, #eceef0 100%);
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+}
+
+@layer components {
+  .font-heading {
+    font-family: var(--font-playfair), ui-serif, Georgia, "Times New Roman", serif;
+  }
+
+  .surface-card {
+    @apply rounded-sm border border-strata-line bg-white shadow-sm;
+    @apply transition-[box-shadow,border-color,background-color] duration-200 ease-out;
+  }
+
+  .surface-card:hover {
+    @apply border-strata-navy/15 shadow-md;
+  }
+
+  .soft-field {
+    @apply w-full rounded-sm border border-strata-line bg-white px-4 py-3 text-sm text-strata-navy-deep outline-none transition-colors duration-200 ease-out;
+    @apply hover:border-strata-navy/20;
+    @apply focus:border-strata-navy-muted focus:ring-2 focus:ring-strata-lime/25;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-sm border border-strata-line bg-strata-cream px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-strata-navy-muted;
+  }
+
+  .strata-section-icon {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-strata-line bg-strata-cream text-strata-navy;
+  }
+
+  /* Primary CTA: olive bar, white type — matches reference banner buttons */
+  .strata-btn-cta {
+    @apply rounded-none bg-strata-lime px-5 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-white shadow-none transition-colors duration-200 ease-out;
+  }
+
+  .strata-btn-cta:hover {
+    background-color: var(--color-strata-cta-hover);
+  }
+
+  .strata-btn-cta:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .strata-label-caps {
+    @apply text-[10px] font-semibold uppercase tracking-[0.32em] text-strata-navy-muted;
+  }
+
+  /* Sending modal: indeterminate progress shimmer */
+  .strata-send-shimmer-track {
+    @apply relative h-2 w-full overflow-hidden rounded-full bg-strata-navy/10;
+  }
+
+  .strata-send-shimmer-fill {
+    position: absolute;
+    inset-block: 0;
+    width: 45%;
+    border-radius: 9999px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-strata-lime) 65%, white),
+      var(--color-strata-lime),
+      color-mix(in oklab, var(--color-strata-cta-hover) 80%, white),
+      transparent
+    );
+    animation: strata-send-shimmer 1.35s ease-in-out infinite;
+  }
+}
+
+@keyframes strata-send-shimmer {
+  0% {
+    left: -50%;
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    left: 105%;
+    opacity: 0.85;
+  }
+}
